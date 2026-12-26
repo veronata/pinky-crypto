@@ -1,0 +1,52 @@
+# Rust, Kotlin and TypeScript suites on Linux, in one job to keep Actions minutes low.
+# Runs on pushes to main and on pull requests only; docs-only changes are skipped.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE", "NOTICE", ".github/ISSUE_TEMPLATE/**"]
+  pull_request:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE", "NOTICE", ".github/ISSUE_TEMPLATE/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock') }}
+      - name: Rust tests
+        working-directory: rust
+        run: cargo test --release --locked
+      - name: Host library for the Kotlin Olm tests (and check the committed Kotlin binding)
+        run: rust/build-host.sh && git diff --exit-code kotlin/src/main/kotlin/com/pinkybloom/ratchet/ffi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Kotlin tests
+        working-directory: kotlin
+        run: ./gradlew test --console=plain
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: TypeScript tests and generated vectors
+        working-directory: ts
+        run: npm test && npm run vectors:check

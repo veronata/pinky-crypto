@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "spec": "spec/CORE-SPEC.md §3",
+    "reference": "ts/src/keyInLink.ts (layout pinned in its header comment)",
+    "generator": "the apps' key-in-link vector generator, from ts/src/keyInLink.ts",
+    "keysFrom": "vectors/interop-vectors-crypto.json keys A/B",
+    "keyProofLayout": "HMAC-SHA256(key=token16, 'PinkyPair-v1' || u32be(len sid)||utf8 sid || u32be(32)||initiatorPub || u32be(32)||responderPub) -> standard base64 padded",
+    "inPersonSecret": "optional 's' = base64url-nopad(32 random bytes), ONLY in the QR's fragment, last: '#k=..&t=..&s=..'. Malformed/repeated s is dropped (k/t still parse); unknown keys ignored. NOT in the key proof; stored, not used until psk_v2",
+    "checkLayout": "'pinkypair-check:' + base64url-nopad(HKDF-SHA256(ikm=sessionKey32, salt='PinkyPair-Check-v1', info='', L=16))",
+    "sessionKeyLayout": "HKDF-SHA256(ikm=X25519(priv,pub), salt='PinkyBond-v1', info='', L=32) = PinkyCrypto.deriveSharedSecret (iOS and Android)"
+  },
+  "sessionKeyHex": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+  "checkPayload": "pinkypair-check:9vkaezGHofFd5Lt0W_Mj3w",
+  "cases": [
+    {
+      "name": "bloom_invites",
+      "note": "Bloom made the invite: initiator = her (key A), responder = him (key B).",
+      "initiator": {
+        "privateKeyHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+        "publicKeyBase64": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9/AsrhtHHw=",
+        "publicKeyBase64Url": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw"
+      },
+      "responder": {
+        "privateKeyHex": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+        "publicKeyBase64": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns=",
+        "publicKeyBase64Url": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns"
+      },
+      "sessionId": "5F1E2D3C-4B5A-4978-8695-A4B3C2D1E0F9",
+      "tokenHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "tokenBase64Url": "oKGio6SlpqeoqaqrrK2urw",
+      "fragment": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw",
+      "inviteUrl": "https://pinkybond.app/pair?session=5F1E2D3C-4B5A-4978-8695-A4B3C2D1E0F9&via=qr#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw",
+      "sharedLinkUrl": "https://pinkybond.app/pair?session=5F1E2D3C-4B5A-4978-8695-A4B3C2D1E0F9#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw",
+      "inPersonSecretHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "inPersonSecretBase64Url": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+      "qrFragment": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+      "qrUrl": "https://pinkybond.app/pair?session=5F1E2D3C-4B5A-4978-8695-A4B3C2D1E0F9&via=qr#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+      "keyProofMessageHex": "50696e6b79506169722d76310000002435463145324433432d344235412d343937382d383639352d4134423343324431453046390000002007a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c000000205869aff450549732cbaaed5e5df9b30a6da31cb0e5742bad5ad4a1a768f1a67b",
+      "keyProof": "X/bNA05dABM4S4fTMqRlBMwa9Jre9spXgrLibmRpGp4=",
+      "keyProofIfKeysSwapped": "C+f9p3dWB2sairR6pyCgwallH/Sq4PE1LMqV5kRtkIM="
+    },
+    {
+      "name": "bond_invites",
+      "note": "Bond made the invite (spec 3.7): initiator = him (key B), responder = her (key A). Same session key and check payload.",
+      "initiator": {
+        "privateKeyHex": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+        "publicKeyBase64": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns=",
+        "publicKeyBase64Url": "WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns"
+      },
+      "responder": {
+        "privateKeyHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+        "publicKeyBase64": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9/AsrhtHHw=",
+        "publicKeyBase64Url": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw"
+      },
+      "sessionId": "0e9d8c7b-6a59-4847-a635-241302f1e0dc",
+      "tokenHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "tokenBase64Url": "oKGio6SlpqeoqaqrrK2urw",
+      "fragment": "#k=WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns&t=oKGio6SlpqeoqaqrrK2urw",
+      "inviteUrl": "https://pinkybond.app/pair?session=0e9d8c7b-6a59-4847-a635-241302f1e0dc&via=qr#k=WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns&t=oKGio6SlpqeoqaqrrK2urw",
+      "sharedLinkUrl": "https://pinkybond.app/pair?session=0e9d8c7b-6a59-4847-a635-241302f1e0dc#k=WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns&t=oKGio6SlpqeoqaqrrK2urw",
+      "inPersonSecretHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "inPersonSecretBase64Url": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+      "qrFragment": "#k=WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+      "qrUrl": "https://pinkybond.app/pair?session=0e9d8c7b-6a59-4847-a635-241302f1e0dc&via=qr#k=WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+      "keyProofMessageHex": "50696e6b79506169722d76310000002430653964386337622d366135392d343834372d613633352d323431333032663165306463000000205869aff450549732cbaaed5e5df9b30a6da31cb0e5742bad5ad4a1a768f1a67b0000002007a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c",
+      "keyProof": "3T5shtcHwWc+wZs31oDA83CuPabd4n6TqviMo920QVI=",
+      "keyProofIfKeysSwapped": "uMHtxGDfn3iq5m+HFyglaVyhz/ZuKGb6yvduHeSINpQ="
+    }
+  ],
+  "fragments": {
+    "valid": [
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null
+      },
+      {
+        "input": "k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "no leading #"
+      },
+      {
+        "input": "#t=oKGio6SlpqeoqaqrrK2urw&utm=x&k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&v=2",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "extra params, any order"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "trailing &"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9%5FAsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "value percent-encoded once"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "note": "with s (the QR's fragment)"
+      },
+      {
+        "input": "#s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8&t=oKGio6SlpqeoqaqrrK2urw&k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "note": "with s, any order"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=%77MHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "note": "s percent-encoded once"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8&x=1&psk=v2&f=%ZZ",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": "wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "note": "unknown keys ignored, even with a broken escape (future-proof)"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: 42 chars"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8A",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: 44 chars"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8=",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: padded standard base64"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3tx",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: non-canonical last char"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=oKGio6SlpqeoqaqrrK2urw",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: 16 bytes, not 32"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: empty"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=%ZZCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: broken percent escape"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "s twice: dropped as ambiguous"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&s=+MHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "k": "B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "t": "oKGio6SlpqeoqaqrrK2urw",
+        "s": null,
+        "note": "malformed s dropped: '+' outside the url-safe alphabet"
+      }
+    ],
+    "invalid": [
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHH&t=oKGio6SlpqeoqaqrrK2urw",
+        "why": "k 42 chars"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHwA&t=oKGio6SlpqeoqaqrrK2urw",
+        "why": "k 44 chars"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2ur",
+        "why": "t 21 chars"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urwA",
+        "why": "t 23 chars"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9/AsrhtHHw=&t=oKGio6SlpqeoqaqrrK2urw",
+        "why": "k padded standard base64"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&t=oKGio6SlpqeoqaqrrK2urw&k=WGmv9FBUlzLLqu1eXfmzCm2jHLDldCutWtShp2jxpns",
+        "why": "k twice"
+      },
+      {
+        "input": "#t=oKGio6SlpqeoqaqrrK2urw",
+        "why": "no k"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw",
+        "why": "no t"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHx&t=oKGio6SlpqeoqaqrrK2urw",
+        "why": "non-canonical last char (trailing bits set)"
+      },
+      {
+        "input": "#s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8&t=oKGio6SlpqeoqaqrrK2urw",
+        "why": "s without k: a good s never rescues a bad k/t"
+      },
+      {
+        "input": "#k=B6N8vBQgk8i3VdwbEOhstCY3StFqqFPtC9_AsrhtHHw&s=wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t8",
+        "why": "s without t"
+      }
+    ]
+  }
+}

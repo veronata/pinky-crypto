@@ -1,0 +1,10 @@
+# Secret scanning (gitleaks). The test vectors are full of keys on purpose: every one of them is
+# synthetic (fixed byte patterns or keys made for the test), so vectors/ is allowlisted, as are the
+# protocol's fixed domain-separation labels.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "synthetic test vectors and protocol labels"
+paths = ['''^vectors/.*\.json$''']
+regexes = ['''PinkyBond-olm-(keys|record|pickle)-v1''']

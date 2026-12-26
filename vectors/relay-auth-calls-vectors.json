@@ -1,0 +1,114 @@
+{
+  "_generatedBy": "the apps' relay-auth vector generator; every vector verified by the server verifier (ts/src/relayAuth.ts)",
+  "pairingId": "d02fdb03b9860ce0d22113e1b9068454",
+  "relayAuthKeyHex": "09a088fa553b98af965a4d7cf31d61e17daa19d1434d2d109f5f526884024e0c",
+  "vectors": [
+    {
+      "fn": "calls.markRinging",
+      "wirePath": "calls:markRinging",
+      "role": "bond",
+      "args": {
+        "callId": "3F2B8C1E-9A47-4D2B-8E61-0C5A7B9D1E24"
+      },
+      "argDigest": "2f51074313d0bcbcd8aca8cb780e9a6f2c79124a7d31ab4b2e0778754ee0ce64",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000000",
+      "authTs": 1758240000000,
+      "canonical": "calls.markRinging\nd02fdb03b9860ce0d22113e1b9068454\nbond\n2f51074313d0bcbcd8aca8cb780e9a6f2c79124a7d31ab4b2e0778754ee0ce64\n8C1D5E2A-4B6F-4A1C-9D3E-100000000000\n1758240000000",
+      "macBase64": "WQ05NMjT5OWANoIwtibprSUwdAHQPtRYfLAvLEermns="
+    },
+    {
+      "fn": "calls.reportOutcome",
+      "wirePath": "calls:reportOutcome",
+      "role": "bloom",
+      "args": {
+        "callId": "3F2B8C1E-9A47-4D2B-8E61-0C5A7B9D1E24",
+        "event": "cancelled"
+      },
+      "argDigest": "fad555a3673e1c1cfa7387ad580ad4dde4148a95e04993f562a9b818a9489130",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000001",
+      "authTs": 1758240001000,
+      "canonical": "calls.reportOutcome\nd02fdb03b9860ce0d22113e1b9068454\nbloom\nfad555a3673e1c1cfa7387ad580ad4dde4148a95e04993f562a9b818a9489130\n8C1D5E2A-4B6F-4A1C-9D3E-100000000001\n1758240001000",
+      "macBase64": "Ew+1rrwqfRZCC1EhseuEZhiSfe+Af2N9mJVZ9zwrqQc="
+    },
+    {
+      "fn": "calls.reportOutcome",
+      "wirePath": "calls:reportOutcome",
+      "role": "bond",
+      "args": {
+        "callId": "3F2B8C1E-9A47-4D2B-8E61-0C5A7B9D1E24",
+        "event": "ended"
+      },
+      "argDigest": "fe24fe067920c03a66df7a9cf1c09dbe9b8b6548c3182afe5ee55b210986141d",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000002",
+      "authTs": 1758240002000,
+      "canonical": "calls.reportOutcome\nd02fdb03b9860ce0d22113e1b9068454\nbond\nfe24fe067920c03a66df7a9cf1c09dbe9b8b6548c3182afe5ee55b210986141d\n8C1D5E2A-4B6F-4A1C-9D3E-100000000002\n1758240002000",
+      "macBase64": "nN4cjaS+APK+1AK8QbmLU20cyx21oEp2CWqCGEz14Nw="
+    },
+    {
+      "fn": "calls.getCall",
+      "wirePath": "calls:getCall",
+      "role": "bloom",
+      "args": {
+        "callId": "3F2B8C1E-9A47-4D2B-8E61-0C5A7B9D1E24"
+      },
+      "argDigest": "2f51074313d0bcbcd8aca8cb780e9a6f2c79124a7d31ab4b2e0778754ee0ce64",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000003",
+      "authTs": 1758240003000,
+      "canonical": "calls.getCall\nd02fdb03b9860ce0d22113e1b9068454\nbloom\n2f51074313d0bcbcd8aca8cb780e9a6f2c79124a7d31ab4b2e0778754ee0ce64\n8C1D5E2A-4B6F-4A1C-9D3E-100000000003\n1758240003000",
+      "macBase64": "Nq1qTEzXR4BIXgyS5s/UHg9ZtTyhpK9c18Bpa+TMdFg="
+    },
+    {
+      "fn": "calls.listCallLog",
+      "wirePath": "calls:listCallLog",
+      "role": "bond",
+      "args": {
+        "since": 1758240000000
+      },
+      "argDigest": "84f70e624a156a013361b5e18b64b45d2f2feabe6b94914c4488a23b65bf771c",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000004",
+      "authTs": 1758240004000,
+      "canonical": "calls.listCallLog\nd02fdb03b9860ce0d22113e1b9068454\nbond\n84f70e624a156a013361b5e18b64b45d2f2feabe6b94914c4488a23b65bf771c\n8C1D5E2A-4B6F-4A1C-9D3E-100000000004\n1758240004000",
+      "macBase64": "JG/tiQjXh2SSn8kymiRqmAnBbZ6or/wRUswXwX9iJkk="
+    },
+    {
+      "fn": "calls.listCallLog",
+      "wirePath": "calls:listCallLog",
+      "role": "bloom",
+      "args": {
+        "since": 0
+      },
+      "argDigest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000005",
+      "authTs": 1758240005000,
+      "canonical": "calls.listCallLog\nd02fdb03b9860ce0d22113e1b9068454\nbloom\n5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9\n8C1D5E2A-4B6F-4A1C-9D3E-100000000005\n1758240005000",
+      "macBase64": "8e/LNP5QGkbdPjnytAD8pMW2+zPELhIW4pkGg5f6lX8="
+    },
+    {
+      "fn": "calls.markMissedSeen",
+      "wirePath": "calls:markMissedSeen",
+      "role": "bloom",
+      "args": {
+        "upTo": 1758241234567
+      },
+      "argDigest": "c2f9130d5f3c98d2362a2e1ce5231480a30c8eec0cecbdd6147744b3d4c3f4aa",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000006",
+      "authTs": 1758240006000,
+      "canonical": "calls.markMissedSeen\nd02fdb03b9860ce0d22113e1b9068454\nbloom\nc2f9130d5f3c98d2362a2e1ce5231480a30c8eec0cecbdd6147744b3d4c3f4aa\n8C1D5E2A-4B6F-4A1C-9D3E-100000000006\n1758240006000",
+      "macBase64": "qyYfdvdk1Lz0v4WQ7Ev4VafuRSIZATA3PoHOr2zFLGA="
+    },
+    {
+      "fn": "calls.reportNotPlaced",
+      "wirePath": "calls:reportNotPlaced",
+      "role": "bond",
+      "args": {
+        "callId": "3F2B8C1E-9A47-4D2B-8E61-0C5A7B9D1E24",
+        "reason": "partner_not_ready"
+      },
+      "argDigest": "5b8314aec149b8a7cbef653068e510bbda95410ee199c8f23337723805507529",
+      "authNonce": "8C1D5E2A-4B6F-4A1C-9D3E-100000000007",
+      "authTs": 1758240007000,
+      "canonical": "calls.reportNotPlaced\nd02fdb03b9860ce0d22113e1b9068454\nbond\n5b8314aec149b8a7cbef653068e510bbda95410ee199c8f23337723805507529\n8C1D5E2A-4B6F-4A1C-9D3E-100000000007\n1758240007000",
+      "macBase64": "PYznnNE01dwGYiX+EhvMa9m9IbWWxiuf/Vm2MoNMUFM="
+    }
+  ]
+}

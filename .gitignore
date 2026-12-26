@@ -1,0 +1,22 @@
+# Build outputs
+swift/.build/
+swift/.swiftpm/
+swift/Package.resolved
+swift/PinkyRatchetFFI.xcframework/
+kotlin/build/
+kotlin/.gradle/
+kotlin/.kotlin/
+kotlin/android/jniLibs/
+ts/node_modules/
+rust/target/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Never commit secrets
+.env
+.env.*
+local.properties

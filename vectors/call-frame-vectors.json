@@ -1,0 +1,968 @@
+{
+  "spec": "spec/FORWARD-SECRECY-DESIGN.md §11 (call frame encryption); reference ts/src/callFrames.ts",
+  "salt": "PinkyCall-frame-v1",
+  "capability": "calls_frame_v1",
+  "frameField": "v1",
+  "macInfo": "offer-mac",
+  "pinInfo": "pin",
+  "cipherKdf": "HKDF-SHA256(ikm = frameKey, salt = salt, info = cipherInfoZeroBytes zero bytes)",
+  "cipherInfoZeroBytes": 128,
+  "cipher": "AES-256-GCM",
+  "cipherKeyBytes": 32,
+  "sessionKeyHex": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+  "inPersonSecretHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+  "macKeyHex": "c424e0e8e876051f19dd68916857f1a65648a70631faacfb3c781e24f7b9dff1",
+  "pinTagHex": "9853f90e84f28c0851cf1f1e9e56a8d7",
+  "pinTagOtherSecretHex": "65970dd1f6497f04a112ba60a5ba8604",
+  "frameKeys": [
+    {
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "frameKeyHex": "9c53a7c4fa22342305c1c2689f8c72c9ad17c0676906b0f1d7d39a58ebcfa0e9",
+      "cipherKeyHex": "60e167c05d10503d6fcd19fde6f90870d0d601b87f6877bede16a509b35a4918"
+    },
+    {
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bond",
+      "frameKeyHex": "e307653da440d449d9fc0758970eef0b72e448af9a56289dcfe8156a6cbad41e",
+      "cipherKeyHex": "06a18dc70638d05198ffb2268fd99a14a5f75eb80903f042e5078a7d8e199546"
+    },
+    {
+      "callId": "call-2",
+      "senderRole": "bloom",
+      "frameKeyHex": "fd4b46a35a907bef3e06df8a1a148e9bae3186027a83ec18efa9b637ac83d1a9",
+      "cipherKeyHex": "2609931c4d60f1f0e10290826944ea481c7dbb711412144d9c8859e668c1a7c0"
+    },
+    {
+      "callId": "call-2",
+      "senderRole": "bond",
+      "frameKeyHex": "ee6160de66d736e65ede020327a0cef56a8130306b299de8f02b591677927f9c",
+      "cipherKeyHex": "bd66fc23e648393e25ab45861fba8948d97b58029b10718c206c45df05ae7490"
+    }
+  ],
+  "macs": [
+    {
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "dtlsFingerprint": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "frameMac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg="
+    },
+    {
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bond",
+      "dtlsFingerprint": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "frameMac": "HaFINU1fL658rAEOPgW0SP4QFqdxVuQH0tmEPszKT1g="
+    },
+    {
+      "kind": "answer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "dtlsFingerprint": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "frameMac": "ASElWo9X8tVMvPqzWav/8IBbj+HfZKhDdhFWEZ18Cb8="
+    },
+    {
+      "kind": "answer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bond",
+      "dtlsFingerprint": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "frameMac": "AEHufi1azEL5VNHZJTuTlI3AkCZJ/rgRZGoBaPJbFcI="
+    }
+  ],
+  "macChecks": [
+    {
+      "name": "genuine",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": true
+    },
+    {
+      "name": "wrong in-person secret",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeef",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "wrong pairing key",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "0101010101010101010101010101010101010101010101010101010101010101",
+      "expect": false
+    },
+    {
+      "name": "reflected (claims our own role)",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bloom",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "relabelled role",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bond",
+      "ownRole": "bloom",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "replayed into another call",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "call-2",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "offer MAC presented as an answer",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "answer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "another DTLS fingerprint",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "one character changed",
+      "mac": "AvIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "truncated",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "padding stripped (not canonical)",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd+x71P8YM0ySg",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "url-safe alphabet (not canonical)",
+      "mac": "0vIu0rK7MmZUYLWn9CykaFE4BZ7xCzd-x71P8YM0ySg=",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    },
+    {
+      "name": "empty",
+      "mac": "",
+      "kind": "offer",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom",
+      "ownRole": "bond",
+      "fp": "AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "expect": false
+    }
+  ],
+  "rejects": [
+    {
+      "name": "s 31 bytes",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "s": "c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom"
+    },
+    {
+      "name": "s 33 bytes",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf00",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom"
+    },
+    {
+      "name": "K 16 bytes",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb4",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "bloom"
+    },
+    {
+      "name": "unknown role",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "callId": "6F9619FF-8B86-D011-B42D-00C04FC964FF",
+      "senderRole": "coach"
+    },
+    {
+      "name": "empty call id",
+      "k": "b8a3769508cb9d11ab7dd6c90db2ecb47cde84ecac11cfe0bc449caba1849293",
+      "s": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "callId": "",
+      "senderRole": "bond"
+    }
+  ],
+  "outgoing": [
+    {
+      "mode": "undecided",
+      "hasSecret": true,
+      "offer": true,
+      "answer": false
+    },
+    {
+      "mode": "undecided",
+      "hasSecret": false,
+      "offer": false,
+      "answer": false
+    },
+    {
+      "mode": "frame",
+      "hasSecret": true,
+      "offer": true,
+      "answer": true
+    },
+    {
+      "mode": "frame",
+      "hasSecret": false,
+      "offer": true,
+      "answer": true
+    },
+    {
+      "mode": "plain",
+      "hasSecret": true,
+      "offer": false,
+      "answer": false
+    },
+    {
+      "mode": "plain",
+      "hasSecret": false,
+      "offer": false,
+      "answer": false
+    }
+  ],
+  "negotiation": [
+    {
+      "name": "offer in undecided, secret=true, pinned=false, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": true,
+      "offered": false,
+      "expect": "frame"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=false, offered=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": true,
+      "expect": "frame"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=false, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=false, offered=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=false, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=false, offered=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": null,
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=false, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=false, offered=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": true,
+      "offered": false,
+      "expect": "frame"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=true, offered=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": true,
+      "expect": "frame"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=true, offered=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=true, offered=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": null,
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in undecided, secret=true, pinned=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in undecided, secret=true, pinned=true, offered=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in undecided, secret=false, pinned=false, frame=v1, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in undecided, secret=false, pinned=false, offered=false, frame=v1, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:unexpected"
+    },
+    {
+      "name": "offer in undecided, secret=false, pinned=false, frame=null, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in undecided, secret=false, pinned=false, offered=false, frame=null, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": false,
+      "frame": null,
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in undecided, secret=false, pinned=false, frame=v9, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in undecided, secret=false, pinned=false, offered=false, frame=v9, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "undecided",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=false, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": true,
+      "offered": false,
+      "expect": "frame"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=false, offered=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": true,
+      "expect": "frame"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=false, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=false, offered=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=false, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=false, offered=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": null,
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=false, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=false, offered=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": true,
+      "offered": false,
+      "expect": "frame"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=true, offered=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": true,
+      "expect": "frame"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=true, offered=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:mismatch"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=true, offered=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": null,
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in frame, secret=true, pinned=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in frame, secret=true, pinned=true, offered=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "frame",
+      "incoming": "answer",
+      "offered": true,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=false, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": true,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=false, offered=false, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v1",
+      "macValid": true,
+      "expect": "refuse:unexpected"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=false, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=false, offered=false, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:unexpected"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=false, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=false, offered=false, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": null,
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=false, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=false, offered=false, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=true, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": true,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=true, offered=false, frame=v1, mac=true",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v1",
+      "macValid": true,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=true, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=true, offered=false, frame=v1, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=true, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=true, offered=false, frame=null, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": null,
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in plain, secret=true, pinned=true, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "answer in plain, secret=true, pinned=true, offered=false, frame=v9, mac=false",
+      "hasSecret": true,
+      "pinned": true,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "refuse:downgrade"
+    },
+    {
+      "name": "offer in plain, secret=false, pinned=false, frame=v1, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v1",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=false, pinned=false, offered=false, frame=v1, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v1",
+      "macValid": false,
+      "expect": "refuse:unexpected"
+    },
+    {
+      "name": "offer in plain, secret=false, pinned=false, frame=null, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": null,
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=false, pinned=false, offered=false, frame=null, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": null,
+      "macValid": false,
+      "expect": "plain"
+    },
+    {
+      "name": "offer in plain, secret=false, pinned=false, frame=v9, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "offer",
+      "frame": "v9",
+      "macValid": false,
+      "offered": false,
+      "expect": "plain"
+    },
+    {
+      "name": "answer in plain, secret=false, pinned=false, offered=false, frame=v9, mac=false",
+      "hasSecret": false,
+      "pinned": false,
+      "mode": "plain",
+      "incoming": "answer",
+      "offered": false,
+      "frame": "v9",
+      "macValid": false,
+      "expect": "plain"
+    }
+  ]
+}

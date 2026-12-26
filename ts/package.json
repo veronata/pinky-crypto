@@ -1,0 +1,13 @@
+{
+  "name": "pinky-crypto-ts",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "TypeScript reference code and test runner for the PinkyBloom / PinkyBond crypto core. No dependencies: Node 22.18+ (type stripping) and node:test.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "vectors": "node tools/gen-vectors.ts",
+    "vectors:check": "node tools/gen-vectors.ts --check && node tools/gen-psk-v2-vectors.ts --check && node tools/gen-call-frame-vectors.ts --check"
+  }
+}

@@ -1,0 +1,33 @@
+name: Bug in the code or vectors
+description: A suite fails, two implementations disagree, or the code does something the spec does not say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Could this put couples at risk?** Then please do not file it here. Use private reporting
+        security@pinkybloom.app instead (see SECURITY.md). We credit every reporter.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you ran, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: A failing vector, a command, or a short script.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File, function, or spec and section (spec/...).
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Commit of this repository, and your Rust / Swift / JDK / Node version.

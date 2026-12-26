@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+[bindings.swift]
+module_name = "PinkyRatchet"
+ffi_module_name = "PinkyRatchetFFI"
+ffi_module_filename = "PinkyRatchetFFI"
+generate_module_map = true
+
+[bindings.kotlin]
+package_name = "com.pinkybloom.ratchet.ffi"
+cdylib_name = "pinky_ratchet"

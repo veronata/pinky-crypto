@@ -1,0 +1,40 @@
+# Swift suites (Apple CryptoKit, so macOS). macOS minutes cost more, so this runs only when Swift,
+# Rust or vector files change, on pushes to main and on pull requests.
+name: swift
+
+on:
+  push:
+    branches: [main]
+    paths: ["swift/**", "rust/**", "vectors/**", ".github/workflows/swift.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["swift/**", "rust/**", "vectors/**", ".github/workflows/swift.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swift:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: cargo-apple-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock') }}
+      - name: Build the Rust core for macOS (and check the committed Swift binding)
+        run: rust/build-apple.sh --macos-only && git diff --exit-code swift/Sources/PinkyRatchet
+      - name: Swift tests (PinkyCrypto, PinkyRatchet, PinkyOlm)
+        working-directory: swift
+        run: swift test
